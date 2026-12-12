@@ -14,20 +14,20 @@ You are looking at 25 years of software that works: six under a Top Secret clear
 
 I founded PerkOS to bring AI teams to small businesses at prices they can afford: a workspace where a business hires AI teammates in one click, running on infrastructure I designed, built, and operate. I founded zkNexus. Both are active.
 
-Most of what I build is open: 165 own public repositories, three agent runtimes packaged as container images, and systems that run in government, enterprise, and onchain environments.
+Most of what I build is open: 97 own public repositories, three agent runtimes packaged as container images, and systems that run in government, enterprise, and onchain environments.
 
 | Figure | What it measures |
 |---|---|
 | 25+ | years shipping production software |
 | 6 | years TS-cleared, SBA and State |
-| 165 | own public repositories on GitHub |
+| 97 | own public repositories on GitHub |
 | 3 | agent runtimes in production |
 
 ## The arc
 
 - **September 2025 to now · Building PerkOS full time.** Left the clearance job to build AI-agent infrastructure full time: Next.js and TypeScript product surfaces, an OpenAI-compatible LLM gateway, provisioning on AWS ECS Fargate, Stripe and onchain billing. Product decisions, code, and operations, end to end.
 - **2019 to 2025 · Washington DC · Top Secret clearance.** Senior software engineer for the U.S. federal government. The Small Business Administration from 2019 to 2021, then the Department of State from 2021 to 2025: C#, .NET, Azure, and identity work with OKTA, Azure AD and OAuth. Systems where a mistake is expensive.
-- **2021 to 2025 · Nights and weekends · Onchain, in parallel.** 165 public repositories built alongside the clearance job. Solidity, TypeScript, payment rails. A blockchain credential from MIT Professional Education.
+- **2021 to 2025 · Nights and weekends · Onchain, in parallel.** Public repositories built alongside the clearance job. Solidity, TypeScript, payment rails. A blockchain credential from MIT Professional Education.
 - **2008 to 2019 · Virginia · Enterprise systems.** Six years on corporate infrastructure at JACER. Five as lead developer at Contensive, on e-commerce and mission-critical systems, owning requirements through post-production support.
 - **2001 to 2005 · Lima, Peru · Where it started.** Analyst programmer at the National Office of Electoral Processes, database engineer at the Ministry of Economy and Finance, software architect at AVATAR.
 
@@ -45,7 +45,7 @@ The SBA normally backs about $25 billion a year in 7(a) loans. PPP asked the sam
 
 Timeline corroborated by contemporaneous reporting, including American Banker, "After opening-day fiasco, SBA upgrades lender portal with Amazon assist."
 
-## The record: 37 hackathon awards since 2022, twelve first places
+## The record: 30 hackathon prizes since 2023, six first places
 
 Working prototypes under 48-hour deadlines: AI agents, payments, identity. A prize at each of the three in-person ETHGlobal hackathons in 2026 so far.
 
@@ -62,11 +62,11 @@ Working prototypes under 48-hour deadlines: AI agents, payments, identity. A pri
 - Oct 2024 · Base Around The World LatAm · CrediTalent · Winner
 - Oct 2024 · ETHGlobal San Francisco · Aurum · Chronicle, 1st
 
-Full record: https://github.com/JulioMCruz
+Full record: https://github.com/JulioMCruz/JulioMCruz/blob/main/AWARDS.md
 
 ## Selected work
 
-- GitHub: https://github.com/JulioMCruz (165 own repos)
+- GitHub: https://github.com/JulioMCruz (97 own repos)
 - PerkOS: https://perkos.xyz (AI agent teams I build and operate)
 - x402 facilitator: https://stack.perkos.xyz/api/v2/x402/supported (live payment endpoint on Base)
 - LinkedIn: https://www.linkedin.com/in/juliomcruz/ (full role-by-role history)
