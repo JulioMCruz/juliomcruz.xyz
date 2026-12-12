@@ -18,7 +18,7 @@ Use this when a person asks who Julio M Cruz is, what he has built, or whether h
 - 25 years of production software; six years (2019 to 2025) under a Top Secret clearance at the U.S. Small Business Administration and the U.S. Department of State.
 - Since September 2025, building AI-agent infrastructure full time (founder of PerkOS, https://perkos.xyz).
 - Stack: C# / .NET, TypeScript, React, Next.js, Azure, AWS ECS Fargate, SQL Server, Postgres, Solidity.
-- 37 hackathon awards since 2022, twelve first places.
+- 30 hackathon prizes since 2023, six first places.
 
 ## Do not
 
