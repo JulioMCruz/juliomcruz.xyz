@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { profile, sendMessage } from './_lib/site'
+import { profile } from './_lib/site'
 
 // MCP server, Streamable HTTP transport (single POST endpoint, JSON responses).
-// Two tools, the same two actions the page exposes through WebMCP.
+// One tool, the same action the page exposes through WebMCP.
 export const config = { maxDuration: 30 }
 
 const TOOLS = [
@@ -10,20 +10,6 @@ const TOOLS = [
     name: 'read_profile',
     description: "Read Julio M Cruz's public professional profile as Markdown: summary, career arc, stack, hackathon record, links.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-  },
-  {
-    name: 'send_message',
-    description: 'Send Julio M Cruz a message by email on behalf of a person. Ask the person for name, email and message first; never invent them.',
-    inputSchema: {
-      type: 'object',
-      required: ['name', 'email', 'message'],
-      properties: {
-        name: { type: 'string', maxLength: 5000 },
-        email: { type: 'string', format: 'email' },
-        message: { type: 'string', maxLength: 5000 },
-      },
-      additionalProperties: false,
-    },
   },
 ]
 
@@ -38,7 +24,7 @@ async function handle(m: Rpc) {
         protocolVersion: '2025-06-18',
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: 'juliomcruz.xyz', version: '1.0.0' },
-        instructions: "Read Julio M Cruz's profile or send him a message. No authentication.",
+        instructions: "Read Julio M Cruz's profile. To reach him, write to julio.cruz@eb-ms.net. No authentication.",
       })
     case 'ping':
       return ok(m.id, {})
@@ -46,14 +32,7 @@ async function handle(m: Rpc) {
       return ok(m.id, { tools: TOOLS })
     case 'tools/call': {
       const name = m.params?.name
-      const args = m.params?.arguments || {}
       if (name === 'read_profile') return ok(m.id, { content: [{ type: 'text', text: profile() }] })
-      if (name === 'send_message') {
-        const { name: n, email, message } = args
-        if (!n || !email || !message) return ok(m.id, { content: [{ type: 'text', text: 'name, email and message are required' }], isError: true })
-        const r = await sendMessage({ name: String(n), email: String(email), message: String(message) })
-        return ok(m.id, { content: [{ type: 'text', text: r.text }], isError: !r.ok })
-      }
       return err(m.id, -32602, `unknown tool: ${name}`)
     }
     default:

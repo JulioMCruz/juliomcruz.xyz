@@ -7,7 +7,7 @@
 | juliomcruz.xyz (apex) | Vercel | Static site + API |
 | www.juliomcruz.xyz | Vercel | Redirect to apex |
 
-The entire site (static files and contact form API) deploys on Vercel.
+The entire site (static files and agent endpoints) deploys on Vercel.
 
 ## Order matters
 

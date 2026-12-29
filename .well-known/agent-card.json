@@ -27,7 +27,7 @@
     {
       "id": "contact-julio",
       "name": "How to contact Julio",
-      "description": "Explains how to reach Julio: email, or POST /contact with name, email and message (see the contact-julio skill).",
+      "description": "Explains how to reach Julio: by email, at julio.cruz@eb-ms.net.",
       "tags": ["contact", "email"],
       "examples": ["How do I get in touch with Julio about a role?"],
       "inputModes": ["text/plain"],
