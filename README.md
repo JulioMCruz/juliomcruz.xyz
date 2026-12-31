@@ -10,10 +10,10 @@ Personal site. One page, no framework, no build step.
 | Component | Host | Path |
 |-----------|------|------|
 | Static site | Vercel | / |
-| Contact form API | Vercel | /contact → /api/contact |
+| Agent endpoints | Vercel | /mcp, /api/a2a, /.well-known/api-catalog, /api/health |
 
-The entire site deploys on Vercel. The contact form posts to `/contact` (same origin),
-which rewrites to `api/contact.ts`, a serverless function that sends email via Resend.
+The entire site deploys on Vercel. Contact is a mail link: the site sends no email. `/contact` is kept only to
+answer with the address (`api/contact.ts`, `410`).
 
 ## Vercel Setup
 
@@ -21,21 +21,13 @@ which rewrites to `api/contact.ts`, a serverless function that sends email via R
 
 Link this repository to a Vercel project. Vercel will:
 - Serve the static files (`index.html`, `julio.jpg` for og:image, `julio-320.jpg` for the page, `JulioMCruz-Resume.pdf`, `robots.txt`, `sitemap.xml`)
-- Deploy the `api/contact.ts` function
-- Apply the rewrite from `/contact` to `/api/contact` (configured in `vercel.json`)
+- Deploy the functions in `api/`
+- Apply the routes in `vercel.json`
 
 ### 2. Set environment variables
 
-In the Vercel Dashboard → Project → Settings → Environment Variables, add:
-
-| Variable | Value | Required |
-|----------|-------|----------|
-| `RESEND_API_KEY` | Your Resend API key | Yes |
-| `FROM_EMAIL` | `contact@juliomcruz.xyz` (default) | No |
-| `TO_EMAIL` | `julio.cruz@eb-ms.net` (default) | No |
-| `ALLOWED_ORIGIN` | `https://juliomcruz.xyz` (default) | No |
-
-**Never commit `RESEND_API_KEY` to the repository.**
+In the Vercel Dashboard → Project → Settings → Environment Variables, the A2A agent uses `PERKOS_LLM_BASE_URL`,
+`PERKOS_LLM_API_KEY` and `PERKOS_LLM_MODEL`. The page itself needs none.
 
 ### 3. Add custom domain
 
@@ -47,7 +39,7 @@ See [DNS.md](DNS.md) for Route 53 setup. Point the apex and www to Vercel.
 
 ## Agent readiness (isitagentready.com)
 
-The site is one page and one action, and it says so to agents:
+The site is one page, and it says so to agents:
 
 | Surface | Path | Notes |
 |---|---|---|
@@ -56,13 +48,13 @@ The site is one page and one action, and it says so to agents:
 | Link headers | on `/` | llms-txt, alternate (markdown), service-desc, service-doc, api-catalog, ai-catalog, agent-skills, describedby (resume) |
 | Content Signals + AI bot rules | `/robots.txt` | `search=yes, ai-input=yes, ai-train=no`; `Agentmap` |
 | API catalog (RFC 9727) | `/.well-known/api-catalog` | `application/linkset+json`; points at `/openapi.json`, `/llms.txt`, `/auth.md`, `/api/health` |
-| OpenAPI | `/openapi.json` | `POST /contact`, `GET /api/health`, `GET /index.md` |
+| OpenAPI | `/openapi.json` | `GET /api/health`, `GET /index.md` |
 | auth.md | `/auth.md` | anonymous, no registration |
 | Agent Skills | `/.well-known/agent-skills/index.json` | `read-profile`, `contact-julio`; digests are `sha256:` of each SKILL.md, recompute when a skill changes |
 | ARD manifest | `/.well-known/ai-catalog.json` | the two skills and the API |
-| MCP server | `/.well-known/mcp/server-card.json` → `POST /mcp` | Streamable HTTP, JSON-RPC by hand in `api/mcp.ts`; tools `read_profile`, `send_message` |
+| MCP server | `/.well-known/mcp/server-card.json` → `POST /mcp` | Streamable HTTP, JSON-RPC by hand in `api/mcp.ts`; tool `read_profile` |
 | A2A agent | `/.well-known/agent-card.json` → `POST /api/a2a` | `message/send` answers from `index.md` through the PerkOS LLM gateway (`PERKOS_LLM_BASE_URL`, `PERKOS_LLM_API_KEY`, `PERKOS_LLM_MODEL` in Vercel env; agent id `juliomcruz-site` on the gateway) |
-| WebMCP | inline script in `index.html` | `read_profile`, `send_message` via `navigator.modelContext.registerTool` |
+| WebMCP | inline script in `index.html` | `read_profile` via `navigator.modelContext.registerTool` |
 
 Not published on purpose: OAuth metadata and DNS-AID (DNS-AID needs an SVCB record in Route 53, see below). There is no server behind them and a document that advertises what does not exist misleads the caller.
 

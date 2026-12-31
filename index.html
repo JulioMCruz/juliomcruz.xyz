@@ -222,27 +222,13 @@ details .wins{margin-top:0;border-top:0}
 
 footer{padding:4rem 0 5rem;border-top:1px solid var(--rule);color:var(--paper-faint);font-family:var(--mono);font-size:.74rem;letter-spacing:.05em}
 
-/* ── contact form ── */
-.contact-form{max-width:32rem}
-.contact-form label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:.4rem}
-.contact-form input,.contact-form textarea{
-  width:100%;background:var(--ink-2);border:1px solid var(--rule);border-radius:2px;
-  color:var(--paper);font-family:var(--serif);font-size:1rem;padding:.8rem 1rem;transition:border-color .25s;
-}
-.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 1px var(--signal-dim)}
-.contact-form textarea{min-height:8rem;resize:vertical}
-.contact-form .field{margin-bottom:1.4rem}
-.contact-form button{
-  font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+/* ── contact ── */
+.mail-btn{
+  display:inline-block;font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
   background:transparent;border:1px solid var(--signal);color:var(--signal);
-  padding:.7rem 1.6rem;border-radius:2px;cursor:pointer;transition:background 150ms var(--ease-hover),color 150ms var(--ease-hover),transform 150ms var(--ease-hover);
+  padding:.7rem 1.6rem;border-radius:2px;transition:background 150ms var(--ease-hover),color 150ms var(--ease-hover),transform 150ms var(--ease-hover);
 }
-.contact-form button:hover{background:var(--signal);color:var(--ink);transform:scale(1.02)}
-.contact-form button:disabled{opacity:.5;cursor:not-allowed}
-.contact-form .hp{position:absolute;left:-9999px}
-.contact-form .msg{margin-top:1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.04em}
-.contact-form .msg.ok{color:#6ec66e}
-.contact-form .msg.err{color:#e05454}
+.mail-btn:hover{background:var(--signal);color:var(--ink);transform:scale(1.02)}
 
 /* ── reduced motion: everything static ── */
 @media(prefers-reduced-motion:reduce){
@@ -411,23 +397,7 @@ footer{padding:4rem 0 5rem;border-top:1px solid var(--rule);color:var(--paper-fa
       <div class="lbl sc">Contact</div>
       <h2 class="kn">When your team needs someone who ships software that works, write me.</h2>
     </div>
-    <form class="contact-form sc" id="contact-form" action="/contact" method="POST">
-      <div class="field">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
-      </div>
-      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" id="submit-btn">Send message</button>
-      <div id="form-msg" class="msg" aria-live="polite"></div>
-    </form>
+    <a class="mail-btn sc" href="mailto:julio.cruz@eb-ms.net">Write me an email</a>
   </div>
 </section>
 
@@ -535,32 +505,9 @@ footer{padding:4rem 0 5rem;border-top:1px solid var(--rule);color:var(--paper-fa
   addEventListener('resize',onScroll);
   frame();
 })();
-
-(function(){
-  const form=document.getElementById('contact-form');
-  const btn=document.getElementById('submit-btn');
-  const msg=document.getElementById('form-msg');
-  if(!form)return;
-  form.addEventListener('submit',async function(e){
-    e.preventDefault();
-    btn.disabled=true;
-    btn.textContent='Sending...';
-    msg.textContent='';
-    msg.className='msg';
-    const data=new FormData(form);
-    if(data.get('website')){msg.textContent='Submission blocked.';msg.className='msg err';btn.disabled=false;btn.textContent='Send message';return;}
-    try{
-      const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.get('name'),email:data.get('email'),message:data.get('message')})});
-      const json=await res.json();
-      if(res.ok){msg.textContent='Message sent. Thank you.';msg.className='msg ok';form.reset();}
-      else{msg.textContent=json.error||'Something went wrong. Please try again.';msg.className='msg err';}
-    }catch(err){msg.textContent='Network error. Please try again.';msg.className='msg err';}
-    btn.disabled=false;btn.textContent='Send message';
-  });
-})();
 </script>
 <script>
-/* WebMCP: expose the page's two real actions to agents running in the browser. */
+/* WebMCP: let agents running in the browser read the profile. */
 (function(){
   const mc=navigator.modelContext;
   if(!mc||typeof mc.registerTool!=='function')return;
@@ -570,16 +517,6 @@ footer{padding:4rem 0 5rem;border-top:1px solid var(--rule);color:var(--paper-fa
     description:"Read Julio M Cruz's public professional profile as Markdown: summary, career arc, stack, hackathon record, links.",
     inputSchema:{type:'object',properties:{},additionalProperties:false},
     async execute(){const r=await fetch('/index.md',{headers:{Accept:'text/markdown'}});return {content:[{type:'text',text:await r.text()}]};}
-  },{signal:ac.signal});
-  mc.registerTool({
-    name:'send_message',
-    description:'Send Julio M Cruz a message by email on behalf of the person using this browser. Ask the person for name, email and message first; never invent them.',
-    inputSchema:{type:'object',required:['name','email','message'],properties:{name:{type:'string',maxLength:5000},email:{type:'string',format:'email'},message:{type:'string',maxLength:5000}},additionalProperties:false},
-    async execute({name,email,message}){
-      const r=await fetch('/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
-      const j=await r.json().catch(()=>({}));
-      return {content:[{type:'text',text:r.ok?'Message sent. Julio will reply to '+email+'.':('Failed: '+(j.error||r.status))}]};
-    }
   },{signal:ac.signal});
   addEventListener('pagehide',()=>ac.abort(),{once:true});
 })();

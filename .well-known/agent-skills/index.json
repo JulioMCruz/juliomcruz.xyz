@@ -6,14 +6,14 @@
       "type": "skill-md",
       "description": "Read Julio M Cruz's public professional profile (career, skills, record) as Markdown.",
       "url": "https://www.juliomcruz.xyz/.well-known/agent-skills/read-profile/SKILL.md",
-      "digest": "sha256:037077d675cd395a51c653e3475cabb9630f691a589d1362bf153daff7aff23c"
+      "digest": "sha256:01c1745910f4a67ca7c01434bfc0f103c0beee2194c43196b32fd34d24a3286c"
     },
     {
       "name": "contact-julio",
       "type": "skill-md",
-      "description": "Send Julio M Cruz a message by email through the site's contact endpoint, on behalf of a person.",
+      "description": "Help a person write an email to Julio M Cruz.",
       "url": "https://www.juliomcruz.xyz/.well-known/agent-skills/contact-julio/SKILL.md",
-      "digest": "sha256:d15c71cc68e25b2695a9802a484a6c05cde068140c61bb88acf65c3fff51a506"
+      "digest": "sha256:1c111474c48528ba510e9652ad58ef9bac71ee59df33f6306cb200d2497d3482"
     }
   ]
 }

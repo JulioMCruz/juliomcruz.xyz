@@ -78,4 +78,4 @@ If this work helped you, you can buy me a coffee in USDC over x402 (one signatur
 
 ## Contact
 
-When your team needs someone who ships software that works, write me: julio.cruz@eb-ms.net. Agents can use `POST https://www.juliomcruz.xyz/contact` (see /openapi.json and /.well-known/agent-skills/index.json).
+When your team needs someone who ships software that works, write me: julio.cruz@eb-ms.net.

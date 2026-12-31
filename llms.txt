@@ -2,7 +2,7 @@
 
 > Senior software engineer, 25 years of production systems: six under a Top Secret clearance at the U.S. Small Business Administration and Department of State, enterprise before that, and AI-agent infrastructure today (founder of PerkOS). Virginia, US.
 
-This is a personal site. There is one page and one action: read the profile, send a message.
+This is a personal site with one page to read. To reach Julio, write to julio.cruz@eb-ms.net.
 
 ## Read
 
@@ -12,11 +12,12 @@ This is a personal site. There is one page and one action: read the profile, sen
 ## Ask
 
 - [A2A agent card](https://www.juliomcruz.xyz/.well-known/agent-card.json): a profile agent that answers questions about Julio from the published profile. JSON-RPC `message/send` at `https://www.juliomcruz.xyz/api/a2a`, no authentication.
-- [MCP server card](https://www.juliomcruz.xyz/.well-known/mcp/server-card.json): Streamable HTTP at `https://www.juliomcruz.xyz/mcp` with two tools, `read_profile` and `send_message`.
+- [MCP server card](https://www.juliomcruz.xyz/.well-known/mcp/server-card.json): Streamable HTTP at `https://www.juliomcruz.xyz/mcp` with one tool, `read_profile`.
 
 ## Act
 
-- [OpenAPI](https://www.juliomcruz.xyz/openapi.json): `POST /contact` sends Julio an email. No authentication, one message per request.
+- Contact: email julio.cruz@eb-ms.net.
+- [OpenAPI](https://www.juliomcruz.xyz/openapi.json): the profile and a health check. No authentication.
 - [Agent skills](https://www.juliomcruz.xyz/.well-known/agent-skills/index.json): `read-profile` and `contact-julio`, each a SKILL.md with a digest.
 - [API catalog](https://www.juliomcruz.xyz/.well-known/api-catalog): RFC 9727 linkset.
 - [auth.md](https://www.juliomcruz.xyz/auth.md): anonymous access, no registration.
